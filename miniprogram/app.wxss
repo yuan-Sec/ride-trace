@@ -1,0 +1,238 @@
+/* app.wxss - 骑迹全局样式 */
+
+/* 品牌色变量（WXSS不支持变量，此处注释供参考）
+   品牌色：#FF6B35  辅助色：#004E89
+   成功：#4CAF50 警告：#FFC107 错误：#F44336 信息：#2196F3
+   文字主：#333 文字副：#666 文字辅：#999 边框：#E0E0E0 背景：#F5F5F5 */
+
+page {
+  background-color: #F5F5F5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'PingFang SC', 'Microsoft YaHei';
+  color: #333333;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+view, text, image, input, textarea, button, scroll-view, swiper, map {
+  box-sizing: border-box;
+}
+
+/* ============ 通用类 ============ */
+.container {
+  padding: 24rpx;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.text-primary { color: #FF6B35; }
+.text-secondary { color: #004E89; }
+.text-main { color: #333333; }
+.text-sub { color: #666666; }
+.text-muted { color: #999999; }
+
+.bg-white { background-color: #FFFFFF; }
+
+/* ============ 按钮 ============ */
+.btn-primary {
+  background: linear-gradient(135deg, #FF8550 0%, #FF6B35 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 48rpx;
+  padding: 20rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 53, 0.3);
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: #FF6B35;
+  border: 2rpx solid #FF6B35;
+  border-radius: 48rpx;
+  padding: 18rpx 46rpx;
+  font-size: 30rpx;
+  text-align: center;
+}
+
+.btn-outline::after {
+  border: none;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+/* ============ 卡片 ============ */
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+/* ============ 标签 ============ */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  margin-right: 8rpx;
+}
+
+.tag-diff-easy { background: #E8F5E9; color: #2E7D32; }
+.tag-diff-mid { background: #FFF3E0; color: #E65100; }
+.tag-diff-hard { background: #FFEBEE; color: #C62828; }
+.tag-season { background: #E3F2FD; color: #1565C0; }
+
+/* ============ 输入框 ============ */
+.input-box {
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.input-box:focus {
+  border-color: #FF6B35;
+}
+
+/* ============ 分隔线 ============ */
+.divider {
+  height: 1rpx;
+  background: #E0E0E0;
+  margin: 24rpx 0;
+}
+
+/* ============ 空状态 ============ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-state .empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-state .empty-text {
+  color: #999999;
+  font-size: 28rpx;
+  margin-bottom: 32rpx;
+}
+
+/* ============ loading ============ */
+.loading-more {
+  text-align: center;
+  color: #999999;
+  font-size: 24rpx;
+  padding: 24rpx;
+}
+
+/* ============ 星级 ============ */
+.stars {
+  display: inline-flex;
+  align-items: center;
+}
+
+.star {
+  font-size: 28rpx;
+  color: #E0E0E0;
+  margin-right: 2rpx;
+}
+
+.star.active {
+  color: #FFC107;
+}
+
+/* ============ 头像 ============ */
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #E0E0E0;
+}
+
+.avatar-sm {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #E0E0E0;
+}
+
+/* ============ 标题 ============ */
+.title-lg {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.title-md {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.title-sm {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* ============ 节标题 ============ */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin: 32rpx 0 20rpx 0;
+  display: flex;
+  align-items: center;
+}
+
+.section-title::before {
+  content: '';
+  width: 8rpx;
+  height: 32rpx;
+  background: #FF6B35;
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+}

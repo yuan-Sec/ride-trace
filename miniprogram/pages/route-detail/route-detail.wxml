@@ -1,0 +1,135 @@
+<!-- pages/route-detail/route-detail.wxml - 路线详情 -->
+<view class="page" wx:if="{{!loading && route}}">
+
+  <!-- 地图区域 -->
+  <map class="route-map" id="routeMap"
+    latitude="{{center.latitude}}"
+    longitude="{{center.longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    polyline="{{polyline}}"
+    enable-zoom enable-scroll>
+    <view class="map-tip">路线轨迹</view>
+  </map>
+
+  <!-- 路线基本信息 -->
+  <view class="info-card card">
+    <text class="route-title">{{route.title}}</text>
+    <view class="rating-row">
+      <text class="rating-star">★</text>
+      <text class="rating-val">{{route.ratingText}}</text>
+      <text class="rating-count">({{route.ratingCount}}条评价)</text>
+    </view>
+    <view class="creator-row">
+      <image class="avatar-sm" src="{{route.creatorAvatar}}" mode="aspectFill"></image>
+      <text class="creator-name">{{route.creatorName}}</text>
+      <text class="create-time">{{route.createdAtText}}</text>
+    </view>
+  </view>
+
+  <!-- 路线信息 -->
+  <view class="card">
+    <view class="section-title">路线信息</view>
+    <view class="info-line">
+      <text class="info-label">起点</text>
+      <text class="info-value">{{route.startName}}</text>
+    </view>
+    <view class="info-line">
+      <text class="info-label">终点</text>
+      <text class="info-value">{{route.endName}}</text>
+    </view>
+    <view class="info-line">
+      <text class="info-label">里程</text>
+      <text class="info-value">{{route.distanceText}}</text>
+    </view>
+    <view class="info-line">
+      <text class="info-label">难度</text>
+      <text class="tag {{route.diffClass}}">{{route.difficulty}}</text>
+    </view>
+    <view class="info-line">
+      <text class="info-label">最佳季节</text>
+      <text class="tag tag-season">{{route.bestSeason}}</text>
+    </view>
+  </view>
+
+  <!-- 路线描述 -->
+  <view class="card">
+    <view class="section-title">路线描述</view>
+    <text class="desc-text {{(!showFullDesc && descCollapsible) ? 'desc-clamp' : ''}}">{{route.description}}</text>
+    <view class="desc-toggle" wx:if="{{descCollapsible}}" bindtap="toggleDesc">
+      <text>{{showFullDesc ? '收起' : '展开全部'}}</text>
+    </view>
+  </view>
+
+  <!-- 风景点 -->
+  <view class="card" wx:if="{{route.hasScenic}}">
+    <view class="section-title">风景点</view>
+    <scroll-view class="scenic-scroll" scroll-x>
+      <view class="scenic-item" wx:for="{{route.scenicSpots}}" wx:key="id"
+        data-index="{{index}}" bindtap="onScenicTap">
+        <image class="scenic-img" src="{{item.image}}" mode="aspectFill" lazy-load></image>
+        <text class="scenic-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 打卡墙 -->
+  <view class="card">
+    <view class="section-title">骑友打卡({{route.checkinTotal}})</view>
+
+    <block wx:if="{{route.checkins.length > 0}}">
+      <view class="checkin-card" wx:for="{{route.checkins}}" wx:key="_id">
+        <view class="checkin-head">
+          <image class="avatar-sm" src="{{item.avatar}}" mode="aspectFill"></image>
+          <text class="checkin-name">{{item.nickname}}</text>
+          <view class="checkin-stars">
+            <text class="star {{s.active ? 'active' : ''}}"
+              wx:for="{{item.stars}}" wx:for-item="s" wx:for-index="si" wx:key="i">★</text>
+          </view>
+          <text class="checkin-time">{{item.timeText}}</text>
+        </view>
+        <text class="checkin-content" wx:if="{{item.content}}">{{item.content}}</text>
+        <view class="checkin-photos" wx:if="{{item.photos.length > 0}}">
+          <image class="checkin-photo"
+            wx:for="{{item.photos}}" wx:for-item="ph" wx:for-index="pidx" wx:key="*this"
+            src="{{ph}}" mode="aspectFill" lazy-load
+            data-urls="{{item.photos}}" data-current="{{ph}}" bindtap="onCheckinPhotoTap"></image>
+        </view>
+        <view class="checkin-footer" wx:if="{{item.likeCount > 0}}">
+          <text class="like-count">👍 {{item.likeCount}}</text>
+        </view>
+      </view>
+
+      <view class="checkin-more" wx:if="{{route.checkinTotal > route.checkins.length}}" bindtap="onAllCheckins">
+        <text>查看全部打卡 ></text>
+      </view>
+    </block>
+
+    <view class="empty-inline" wx:else>
+      <text class="empty-text">还没有骑友打卡，快来成为第一个吧</text>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+</view>
+
+<!-- 加载占位 -->
+<view class="loading-page" wx:if="{{loading}}">
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="action-bar" wx:if="{{!loading && route}}">
+  <view class="action-btn action-btn-nav" bindtap="onNavigate">
+    <text class="action-icon">🧭</text>
+    <text class="action-text">导航</text>
+  </view>
+  <view class="action-btn action-btn-fav {{isFavorited ? 'on' : ''}}" bindtap="onFavorite">
+    <text class="action-icon">{{isFavorited ? '❤️' : '🤍'}}</text>
+    <text class="action-text">{{isFavorited ? '已收藏' : '收藏'}}</text>
+  </view>
+  <view class="action-btn action-btn-checkin" bindtap="onCheckin">
+    <text class="action-text">打卡</text>
+  </view>
+</view>

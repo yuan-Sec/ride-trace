@@ -1,0 +1,214 @@
+<!--pages/publish-route/publish-route.wxml - 发布路线-->
+<view class="page">
+
+  <!-- ========== 基本信息 ========== -->
+  <view class="card">
+    <view class="section-title">基本信息</view>
+
+    <view class="form-group">
+      <text class="form-label">路线名称 <text class="required">*</text></text>
+      <input class="input-box" placeholder="请输入路线名称" placeholder-class="placeholder"
+        value="{{form.title}}" bindinput="onTitleInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">路线描述</text>
+      <textarea class="input-box textarea" placeholder="描述这条路线的特色..." placeholder-class="placeholder"
+        value="{{form.description}}" bindinput="onDescInput" maxlength="500" />
+      <view class="char-count">{{form.description.length}}/500</view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">上传封面图 <text class="required">*</text></text>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{form.cover_images}}" wx:key="*this">
+          <image class="cover-thumb" src="{{item}}" mode="aspectFill" data-index="{{index}}"
+            bindtap="previewCoverImage" />
+          <view class="img-delete" data-index="{{index}}" catchtap="deleteCoverImage">×</view>
+        </view>
+        <view class="image-add" bindtap="chooseCoverImage" wx:if="{{form.cover_images.length < 9}}">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 路线规划 ========== -->
+  <view class="card">
+    <view class="section-title">路线规划</view>
+
+    <view class="form-group">
+      <text class="form-label">起点 <text class="required">*</text></text>
+      <input class="input-box" placeholder="起点名称" placeholder-class="placeholder"
+        value="{{form.start_point.name}}" bindinput="onStartNameInput" />
+      <view class="coord-row">
+        <input class="input-box coord-input" type="digit" placeholder="纬度 lat" placeholder-class="placeholder"
+          value="{{form.start_point.lat}}" bindinput="onStartLatInput" />
+        <input class="input-box coord-input" type="digit" placeholder="经度 lng" placeholder-class="placeholder"
+          value="{{form.start_point.lng}}" bindinput="onStartLngInput" />
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">终点 <text class="required">*</text></text>
+      <input class="input-box" placeholder="终点名称" placeholder-class="placeholder"
+        value="{{form.end_point.name}}" bindinput="onEndNameInput" />
+      <view class="coord-row">
+        <input class="input-box coord-input" type="digit" placeholder="纬度 lat" placeholder-class="placeholder"
+          value="{{form.end_point.lat}}" bindinput="onEndLatInput" />
+        <input class="input-box coord-input" type="digit" placeholder="经度 lng" placeholder-class="placeholder"
+          value="{{form.end_point.lng}}" bindinput="onEndLngInput" />
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="flex-between">
+        <text class="form-label">途经点（{{form.waypoints.length}}/{{maxWaypoints}}）</text>
+        <view class="add-link" bindtap="openWaypointPopup"
+          wx:if="{{form.waypoints.length < maxWaypoints}}">+ 添加</view>
+      </view>
+      <view class="item-list" wx:if="{{form.waypoints.length > 0}}">
+        <view class="item-card" wx:for="{{form.waypoints}}" wx:key="index">
+          <view class="item-card-info">
+            <view class="item-card-no">{{index + 1}}</view>
+            <view class="item-card-text">
+              <text class="item-card-name">{{item.name}}</text>
+              <text class="item-card-sub" wx:if="{{item.lat}}">{{item.lat}}, {{item.lng}}</text>
+            </view>
+          </view>
+          <view class="item-card-del" data-index="{{index}}" bindtap="deleteWaypoint">×</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">路线轨迹</text>
+      <map class="route-map"
+        latitude="{{mapCenter.latitude}}"
+        longitude="{{mapCenter.longitude}}"
+        markers="{{markers}}"
+        polyline="{{polyline}}"
+        scale="14"
+        bindtap="onMapTap"></map>
+      <view class="map-actions">
+        <view class="map-btn" bindtap="clearPath">清除路径</view>
+        <view class="map-btn" bindtap="useDirectPath">使用起终点直连</view>
+      </view>
+      <text class="map-hint">点击地图添加路径点，已添加 {{form.path.length}} 个点</text>
+    </view>
+  </view>
+
+  <!-- ========== 路线信息 ========== -->
+  <view class="card">
+    <view class="section-title">路线信息</view>
+
+    <view class="form-group">
+      <text class="form-label">总里程（km）</text>
+      <input class="input-box" type="digit" placeholder="请输入总里程" placeholder-class="placeholder"
+        value="{{form.distance}}" bindinput="onDistanceInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">难度等级 <text class="required">*</text></text>
+      <view class="diff-group">
+        <view class="diff-option {{form.difficulty === item ? 'selected' : ''}}"
+          wx:for="{{difficultyList}}" wx:key="*this"
+          data-value="{{item}}" bindtap="onDifficultyChange">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">最佳季节（可多选）</text>
+      <view class="season-group">
+        <view class="season-option {{item.selected ? 'selected' : ''}}"
+          wx:for="{{seasonList}}" wx:key="value"
+          data-index="{{index}}" bindtap="onSeasonToggle">{{item.value}}</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">路况说明</text>
+      <textarea class="input-box textarea" placeholder="描述路况信息..." placeholder-class="placeholder"
+        value="{{form.road_condition}}" bindinput="onRoadConditionInput" maxlength="200" />
+    </view>
+  </view>
+
+  <!-- ========== 风景点（可选） ========== -->
+  <view class="card">
+    <view class="section-title">风景点（可选）</view>
+
+    <view class="item-list" wx:if="{{form.scenic_spots.length > 0}}">
+      <view class="item-card" wx:for="{{form.scenic_spots}}" wx:key="index">
+        <view class="item-card-info">
+          <view class="item-card-no">{{index + 1}}</view>
+          <view class="item-card-text">
+            <text class="item-card-name">{{item.name}}</text>
+            <text class="item-card-sub" wx:if="{{item.description}}">{{item.description}}</text>
+          </view>
+        </view>
+        <view class="item-card-del" data-index="{{index}}" bindtap="deleteScenicSpot">×</view>
+      </view>
+    </view>
+
+    <view class="add-spot-btn" bindtap="openScenicPopup"
+      wx:if="{{form.scenic_spots.length < maxScenicSpots}}">
+      <text class="add-spot-text">+ 添加风景点（{{form.scenic_spots.length}}/{{maxScenicSpots}}）</text>
+    </view>
+  </view>
+
+  <!-- ========== 底部提交 ========== -->
+  <view class="bottom-bar">
+    <button class="btn-primary btn-block submit-btn {{submitting ? 'disabled' : ''}}"
+      bindtap="submitRoute" disabled="{{submitting}}">
+      {{submitting ? '发布中...' : '发布路线'}}
+    </button>
+  </view>
+
+  <!-- ========== 途经点弹窗 ========== -->
+  <view class="popup-mask" wx:if="{{showWaypointPopup}}" bindtap="closeWaypointPopup">
+    <view class="popup-content" catchtap="">
+      <view class="popup-title">添加途经点</view>
+      <view class="form-group">
+        <text class="form-label">名称</text>
+        <input class="input-box" placeholder="途经点名称" placeholder-class="placeholder"
+          value="{{waypointForm.name}}" bindinput="onWaypointNameInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">坐标</text>
+        <view class="coord-row">
+          <input class="input-box coord-input" type="digit" placeholder="纬度 lat" placeholder-class="placeholder"
+            value="{{waypointForm.lat}}" bindinput="onWaypointLatInput" />
+          <input class="input-box coord-input" type="digit" placeholder="经度 lng" placeholder-class="placeholder"
+            value="{{waypointForm.lng}}" bindinput="onWaypointLngInput" />
+        </view>
+      </view>
+      <view class="popup-actions">
+        <view class="popup-btn cancel" bindtap="closeWaypointPopup">取消</view>
+        <view class="popup-btn confirm" bindtap="confirmWaypoint">确认添加</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 风景点弹窗 ========== -->
+  <view class="popup-mask" wx:if="{{showScenicPopup}}" bindtap="closeScenicPopup">
+    <view class="popup-content" catchtap="">
+      <view class="popup-title">添加风景点</view>
+      <view class="form-group">
+        <text class="form-label">名称</text>
+        <input class="input-box" placeholder="风景点名称" placeholder-class="placeholder"
+          value="{{scenicForm.name}}" bindinput="onScenicNameInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">描述</text>
+        <textarea class="input-box textarea" placeholder="描述这个风景点..." placeholder-class="placeholder"
+          value="{{scenicForm.description}}" bindinput="onScenicDescInput" maxlength="200" />
+      </view>
+      <view class="popup-actions">
+        <view class="popup-btn cancel" bindtap="closeScenicPopup">取消</view>
+        <view class="popup-btn confirm" bindtap="confirmScenicSpot">确认添加</view>
+      </view>
+    </view>
+  </view>
+
+</view>

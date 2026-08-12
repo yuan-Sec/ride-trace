@@ -1,0 +1,383 @@
+/* pages/publish-route/publish-route.wxss - 发布路线样式 */
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+/* card 内首个 section-title 去掉上间距 */
+.card .section-title:first-child {
+  margin-top: 0;
+}
+
+/* ============ 表单 ============ */
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 12rpx;
+}
+
+.required {
+  color: #F44336;
+  font-size: 28rpx;
+}
+
+.placeholder {
+  color: #999999;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 160rpx;
+  line-height: 1.6;
+  height: auto;
+  padding: 20rpx 24rpx;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+/* ============ 封面图网格 ============ */
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.image-item {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.cover-thumb {
+  width: 100%;
+  height: 100%;
+}
+
+.img-delete {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.image-add {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed #DDDDDD;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #FAFAFA;
+}
+
+.add-icon {
+  font-size: 56rpx;
+  color: #CCCCCC;
+  line-height: 1;
+}
+
+.add-text {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+/* ============ 坐标输入 ============ */
+.coord-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.coord-input {
+  flex: 1;
+  font-size: 24rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 20rpx;
+}
+
+/* ============ 途经点 / 风景点 列表 ============ */
+.add-link {
+  font-size: 26rpx;
+  color: #FF6B35;
+  font-weight: 500;
+}
+
+.item-list {
+  margin-top: 12rpx;
+}
+
+.item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F9F9F9;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.item-card-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.item-card-no {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #FF6B35;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.item-card-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.item-card-name {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-card-sub {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-card-del {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999999;
+  font-size: 36rpx;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ============ 地图 ============ */
+.route-map {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.map-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.map-btn {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #FF6B35;
+  background: #FFF3ED;
+  border: 2rpx solid #FFD4C0;
+  border-radius: 12rpx;
+}
+
+.map-hint {
+  display: block;
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 12rpx;
+}
+
+/* ============ 难度 / 季节 ============ */
+.diff-group {
+  display: flex;
+  gap: 16rpx;
+}
+
+.diff-option {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #666666;
+  background: #F5F5F5;
+  border: 2rpx solid transparent;
+  border-radius: 12rpx;
+}
+
+.diff-option.selected {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF8550 0%, #FF6B35 100%);
+  border-color: #FF6B35;
+  font-weight: 600;
+}
+
+.season-group {
+  display: flex;
+  gap: 16rpx;
+}
+
+.season-option {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #666666;
+  background: #F5F5F5;
+  border: 2rpx solid transparent;
+  border-radius: 12rpx;
+}
+
+.season-option.selected {
+  color: #FFFFFF;
+  background: #004E89;
+  border-color: #004E89;
+  font-weight: 600;
+}
+
+/* ============ 风景点添加按钮 ============ */
+.add-spot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx;
+  border: 2rpx dashed #DDDDDD;
+  border-radius: 16rpx;
+  background: #FAFAFA;
+}
+
+.add-spot-text {
+  font-size: 28rpx;
+  color: #FF6B35;
+}
+
+/* ============ 底部提交按钮 ============ */
+.bottom-bar {
+  margin-top: 16rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.submit-btn {
+  border: none;
+  border-radius: 48rpx;
+  line-height: 1.6;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn.disabled {
+  opacity: 0.6;
+}
+
+/* ============ 弹窗 ============ */
+.popup-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-content {
+  width: 600rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx 32rpx;
+}
+
+.popup-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 16rpx;
+}
+
+.popup-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+}
+
+.popup-btn.cancel {
+  background: #F5F5F5;
+  color: #666666;
+}
+
+.popup-btn.confirm {
+  background: linear-gradient(135deg, #FF8550 0%, #FF6B35 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+}

@@ -1,0 +1,45 @@
+<!-- pages/my-checkins/my-checkins.wxml - 我的打卡 -->
+<view class="page">
+
+  <view class="checkin-list">
+    <view class="checkin-card" wx:for="{{list}}" wx:key="_id" wx:for-item="item">
+      <!-- 顶部：关联路线标题 + 评分星级 -->
+      <view class="checkin-header" data-route-id="{{item.route_id}}" bindtap="onTap">
+        <text class="checkin-route-title">{{item.route_title}}</text>
+        <view class="checkin-stars">
+          <text class="star {{s ? 'star-on' : 'star-off'}}" wx:for="{{item.stars}}" wx:key="index" wx:for-item="s">★</text>
+        </view>
+      </view>
+
+      <!-- 日期信息 -->
+      <view class="checkin-dates">
+        <text class="checkin-ride-date">🗓 骑行日期：{{item.rideDateStr}}</text>
+        <text class="checkin-time">打卡于 {{item.timeAgo}}</text>
+      </view>
+
+      <!-- 照片网格（最多3张） -->
+      <view class="checkin-images" wx:if="{{item.showImages.length > 0}}">
+        <image class="checkin-image" wx:for="{{item.showImages}}" wx:key="*this" wx:for-item="img"
+          src="{{img}}" mode="aspectFill" lazy-load
+          data-current="{{img}}" data-urls="{{item.images}}"
+          catchtap="onPreviewImage"></image>
+      </view>
+
+      <!-- 评论文字 -->
+      <view class="checkin-comment" wx:if="{{item.comment}}">
+        <text class="comment-text">{{item.comment}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">📸</text>
+    <text class="empty-text">还没有打卡记录，去骑行打卡吧！</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="loading-more" wx:if="{{loading}}">正在加载...</view>
+  <view class="loading-more" wx:if="{{!loading && !hasMore && list.length > 0}}">没有更多了</view>
+
+</view>

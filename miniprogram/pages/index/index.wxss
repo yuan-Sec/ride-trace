@@ -1,0 +1,223 @@
+/* pages/index/index.wxss - 首页样式 */
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 20rpx;
+}
+
+/* ============ 搜索栏 ============ */
+.search-bar {
+  padding: 16rpx 24rpx;
+  background: #FFFFFF;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #F5F5F5;
+  border-radius: 36rpx;
+  padding: 12rpx 24rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.search-placeholder {
+  color: #999999;
+}
+
+/* ============ Banner ============ */
+.banner-swiper {
+  width: 100%;
+  height: 320rpx;
+  margin-bottom: 8rpx;
+}
+
+.banner-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.banner-info {
+  position: absolute;
+  bottom: 32rpx;
+  left: 32rpx;
+  right: 32rpx;
+}
+
+.banner-title {
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: bold;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.4);
+}
+
+.banner-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.banner-rating {
+  color: #FFC107;
+  font-size: 24rpx;
+  margin-right: 20rpx;
+}
+
+.banner-checkin {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 24rpx;
+}
+
+/* ============ Tab ============ */
+.tab-bar {
+  display: flex;
+  background: #FFFFFF;
+  padding: 0 24rpx;
+  height: 88rpx;
+  align-items: center;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+}
+
+.tab-text {
+  font-size: 30rpx;
+  color: #666666;
+}
+
+.tab-item.active .tab-text {
+  color: #FF6B35;
+  font-weight: 600;
+}
+
+.tab-underline {
+  position: absolute;
+  bottom: 8rpx;
+  width: 48rpx;
+  height: 6rpx;
+  background: #FF6B35;
+  border-radius: 3rpx;
+}
+
+/* ============ 路线卡片 ============ */
+.route-list {
+  padding: 24rpx;
+}
+
+.route-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.route-cover-wrap {
+  position: relative;
+  width: 100%;
+  height: 360rpx;
+}
+
+.route-cover {
+  width: 100%;
+  height: 100%;
+}
+
+.route-difficulty-tag {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  font-size: 22rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  background: rgba(0, 0, 0, 0.4);
+  color: #FFFFFF;
+}
+
+.route-info {
+  padding: 24rpx;
+}
+
+.route-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.route-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.route-distance {
+  font-size: 26rpx;
+  color: #666666;
+  margin-right: 24rpx;
+}
+
+.route-rating {
+  font-size: 26rpx;
+  color: #FFC107;
+}
+
+.route-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.route-creator {
+  display: flex;
+  align-items: center;
+}
+
+.creator-name {
+  font-size: 24rpx;
+  color: #999999;
+  margin-left: 12rpx;
+}
+
+.route-time {
+  font-size: 24rpx;
+  color: #999999;
+}

@@ -1,0 +1,51 @@
+<!-- pages/map/map.wxml - 地图页 -->
+<view class="page">
+
+  <!-- 地图 -->
+  <map class="map-view" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}"
+    markers="{{markers}}" bindmarkertap="onMarkerTap" bindtap="onMapTap" show-location>
+  </map>
+
+  <!-- 筛选浮层 -->
+  <view class="filter-bar">
+    <view class="filter-btn" bindtap="onFilterTap">
+      <text>筛选</text>
+      <text class="filter-arrow">{{showFilter ? '▲' : '▼'}}</text>
+    </view>
+    <text class="route-count" wx:if="{{routes.length > 0}}">共{{routes.length}}条路线</text>
+  </view>
+
+  <!-- 筛选下拉 -->
+  <view class="filter-dropdown" wx:if="{{showFilter}}">
+    <view class="filter-option {{filterDifficulty === item || (filterDifficulty === '' && item === '全部') ? 'active' : ''}}"
+      wx:for="{{difficultyOptions}}" wx:key="*this" data-val="{{item}}" bindtap="onDifficultyChange">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 选中路线卡片 -->
+  <view class="route-card-overlay" wx:if="{{selectedRoute}}">
+    <view class="route-card-mini" bindtap="onSelectedRouteTap">
+      <image class="card-cover" src="{{selectedRoute.cover}}" mode="aspectFill" wx:if="{{selectedRoute.cover}}"></image>
+      <view class="card-cover placeholder" wx:else>
+        <text>🏍️</text>
+      </view>
+      <view class="card-info">
+        <text class="card-title">{{selectedRoute.title}}</text>
+        <view class="card-meta">
+          <text class="card-dist">🚩 {{selectedRoute.distance}}</text>
+          <text class="card-rating">★ {{selectedRoute.rating}}</text>
+          <text class="tag {{selectedRoute.diffClass}}">{{selectedRoute.difficulty}}</text>
+        </view>
+        <text class="card-tip">点击查看详情 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="map-empty" wx:if="{{!loading && routes.length === 0}}">
+    <text class="empty-icon">🗺️</text>
+    <text class="empty-text">附近暂无路线</text>
+  </view>
+
+</view>

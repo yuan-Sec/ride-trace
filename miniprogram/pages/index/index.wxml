@@ -1,0 +1,77 @@
+<!-- pages/index/index.wxml - 首页 -->
+<view class="page">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索骑行路线" placeholder-class="search-placeholder"
+        value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" confirm-type="search" />
+    </view>
+  </view>
+
+  <!-- Banner轮播 -->
+  <swiper class="banner-swiper" wx:if="{{banners.length > 0}}" indicator-dots circular autoplay interval="3000"
+    duration="500" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#FFFFFF">
+    <swiper-item wx:for="{{banners}}" wx:key="id" data-id="{{item.id}}" bindtap="onBannerTap">
+      <view class="banner-item">
+        <image class="banner-image" src="{{item.cover}}" mode="aspectFill" lazy-load></image>
+        <view class="banner-overlay"></view>
+        <view class="banner-info">
+          <text class="banner-title">{{item.title}}</text>
+          <view class="banner-meta">
+            <text class="banner-rating">★ {{item.rating}}</text>
+            <text class="banner-checkin">{{item.checkin_count}}人打卡</text>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === item.key ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="key"
+      data-key="{{item.key}}" bindtap="onTabChange">
+      <text class="tab-text">{{item.name}}</text>
+      <view class="tab-underline" wx:if="{{activeTab === item.key}}"></view>
+    </view>
+  </view>
+
+  <!-- 路线列表 -->
+  <view class="route-list">
+    <view class="route-card" wx:for="{{routeList}}" wx:key="_id" data-id="{{item._id}}" bindtap="onRouteTap">
+      <!-- 封面图 -->
+      <view class="route-cover-wrap">
+        <image class="route-cover" src="{{item.cover}}" mode="aspectFill" lazy-load></image>
+        <view class="route-difficulty-tag tag {{item.diffClass}}">{{item.difficulty}}</view>
+      </view>
+
+      <!-- 路线信息 -->
+      <view class="route-info">
+        <text class="route-title">{{item.title}}</text>
+        <view class="route-meta">
+          <text class="route-distance">🚩 {{item.distanceText}}</text>
+          <text class="route-rating">★ {{item.ratingVal}}</text>
+        </view>
+        <view class="route-footer">
+          <view class="route-creator">
+            <image class="avatar-sm" src="{{item.creatorAvatar}}" mode="aspectFill"></image>
+            <text class="creator-name">{{item.creatorName}}</text>
+          </view>
+          <text class="route-time">{{item.timeAgo}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && routeList.length === 0}}">
+    <text class="empty-icon">🏍️</text>
+    <text class="empty-text">还没有人分享路线，成为第一个吧！</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="loading-more" wx:if="{{loading}}">正在加载...</view>
+  <view class="loading-more" wx:if="{{!loading && !hasMore && routeList.length > 0}}">没有更多了</view>
+
+</view>

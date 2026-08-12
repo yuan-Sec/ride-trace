@@ -1,0 +1,37 @@
+<!-- pages/my-routes/my-routes.wxml - 我的路线 -->
+<view class="page">
+
+  <!-- 路线列表（横向卡片：左图右文） -->
+  <view class="route-list">
+    <view class="route-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="onRouteTap">
+      <view class="card-body">
+        <!-- 左侧封面 -->
+        <view class="card-cover-wrap">
+          <image class="card-cover" src="{{item.cover}}" mode="aspectFill" lazy-load></image>
+          <view class="card-difficulty tag {{item.diffClass}}">{{item.difficulty}}</view>
+        </view>
+        <!-- 右侧信息 -->
+        <view class="card-info">
+          <text class="card-title">{{item.title}}</text>
+          <view class="card-meta">
+            <text class="card-distance">🚩 {{item.distanceText}}</text>
+            <text class="card-rating">★ {{item.ratingVal}}</text>
+          </view>
+          <text class="card-time">{{item.timeAgo}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">🏍️</text>
+    <text class="empty-text">还没有发布路线，去分享一条吧！</text>
+    <view class="empty-btn" bindtap="onPublishTap">立即发布</view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="loading-more" wx:if="{{loading}}">正在加载...</view>
+  <view class="loading-more" wx:if="{{!loading && !hasMore && list.length > 0}}">没有更多了</view>
+
+</view>

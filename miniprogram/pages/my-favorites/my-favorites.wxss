@@ -1,0 +1,122 @@
+/* pages/my-favorites/my-favorites.wxss - 我的收藏样式 */
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  padding-bottom: 20rpx;
+  box-sizing: border-box;
+}
+
+.route-list {
+  width: 100%;
+}
+
+.route-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-body {
+  display: flex;
+  align-items: stretch;
+}
+
+.card-cover-wrap {
+  position: relative;
+  width: 240rpx;
+  height: 200rpx;
+  flex-shrink: 0;
+}
+
+.card-cover {
+  width: 100%;
+  height: 100%;
+}
+
+.card-difficulty {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+}
+
+.card-info {
+  flex: 1;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+}
+
+.card-distance {
+  font-size: 26rpx;
+  color: #666666;
+  margin-right: 24rpx;
+}
+
+.card-rating {
+  font-size: 26rpx;
+  color: #FFC107;
+}
+
+.card-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 40rpx;
+}
+
+.empty-btn {
+  padding: 20rpx 64rpx;
+  background: #FF6B35;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+}
+
+/* 加载更多 */
+.loading-more {
+  text-align: center;
+  padding: 32rpx 0;
+  font-size: 26rpx;
+  color: #999999;
+}

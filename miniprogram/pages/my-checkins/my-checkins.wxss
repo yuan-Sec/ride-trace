@@ -1,0 +1,129 @@
+/* pages/my-checkins/my-checkins.wxss - 我的打卡样式 */
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  padding-bottom: 20rpx;
+  box-sizing: border-box;
+}
+
+.checkin-list {
+  width: 100%;
+}
+
+.checkin-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.checkin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.checkin-route-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 16rpx;
+}
+
+.checkin-stars {
+  display: flex;
+  align-items: center;
+}
+
+.star {
+  font-size: 26rpx;
+  margin-left: 2rpx;
+}
+
+.star-on {
+  color: #FFC107;
+}
+
+.star-off {
+  color: #E0E0E0;
+}
+
+.checkin-dates {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.checkin-ride-date {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.checkin-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 照片网格 */
+.checkin-images {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 16rpx;
+}
+
+.checkin-image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+  border-radius: 12rpx;
+}
+
+/* 评论 */
+.checkin-comment {
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.comment-text {
+  font-size: 28rpx;
+  color: #555555;
+  line-height: 1.6;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 加载更多 */
+.loading-more {
+  text-align: center;
+  padding: 32rpx 0;
+  font-size: 26rpx;
+  color: #999999;
+}

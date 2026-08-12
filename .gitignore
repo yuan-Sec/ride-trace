@@ -1,0 +1,16 @@
+# 依赖
+node_modules/
+
+# 微信开发者工具缓存
+.cache/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
+
+# 日志
+*.log

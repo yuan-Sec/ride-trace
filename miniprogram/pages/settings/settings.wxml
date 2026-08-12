@@ -1,0 +1,97 @@
+<!-- pages/settings/settings.wxml -->
+<view class="page">
+
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'about' ? 'active' : ''}}" data-tab="about" bindtap="onTabChange">
+      <text>关于</text>
+    </view>
+    <view class="tab-item {{activeTab === 'feedback' ? 'active' : ''}}" data-tab="feedback" bindtap="onTabChange">
+      <text>反馈</text>
+    </view>
+    <view class="tab-item {{activeTab === 'settings' ? 'active' : ''}}" data-tab="settings" bindtap="onTabChange">
+      <text>设置</text>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view wx:if="{{activeTab === 'about'}}">
+    <view class="about-header">
+      <view class="app-logo">🏍️</view>
+      <text class="app-name">骑迹 RideTrace</text>
+      <text class="app-version" bindtap="onCopyVersion">版本 1.0.0</text>
+    </view>
+
+    <view class="card">
+      <view class="info-row">
+        <text class="info-label">产品定位</text>
+        <text class="info-value">摩托车骑行路线分享平台</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-row">
+        <text class="info-label">Slogan</text>
+        <text class="info-value">发现值得骑的路，遇见志同道合的人</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-row">
+        <text class="info-label">技术支持</text>
+        <text class="info-value">微信云开发 + 腾讯地图</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="info-row">
+        <text class="info-label">用户协议</text>
+        <text class="info-arrow">›</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-row">
+        <text class="info-label">隐私政策</text>
+        <text class="info-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 反馈 -->
+  <view wx:if="{{activeTab === 'feedback'}}">
+    <view class="card">
+      <text class="section-title">意见反馈</text>
+      <textarea class="input-box feedback-input" placeholder="请输入你的意见或建议..." maxlength="500"
+        value="{{feedbackContent}}" bindinput="onFeedbackInput" auto-height></textarea>
+      <view class="char-count">{{feedbackContent.length}}/500</view>
+      <button class="btn-primary btn-block" style="margin-top: 24rpx;" bindtap="onSubmitFeedback">提交反馈</button>
+    </view>
+
+    <view class="card">
+      <text class="section-title">联系我们</text>
+      <view class="info-row">
+        <text class="info-label">邮箱</text>
+        <text class="info-value">support@ridetrace.app</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-row">
+        <text class="info-label">微信</text>
+        <text class="info-value">RIDETRACE</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view wx:if="{{activeTab === 'settings'}}">
+    <view class="card">
+      <text class="section-title">通用设置</text>
+      <view class="info-row">
+        <text class="info-label">清除缓存</text>
+        <text class="info-value" bindtap="onClearCache">{{cacheSize}} ›</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="section-title">账户</text>
+      <view class="info-row" bindtap="onLogout">
+        <text class="info-label" style="color: #F44336;">退出登录</text>
+      </view>
+    </view>
+  </view>
+
+</view>

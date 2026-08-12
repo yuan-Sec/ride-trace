@@ -1,0 +1,168 @@
+/* pages/map/map.wxss */
+.page {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.map-view {
+  width: 100%;
+  height: 100vh;
+}
+
+/* ============ 筛选栏 ============ */
+.filter-bar {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  z-index: 10;
+}
+
+.filter-btn {
+  background: #FFFFFF;
+  border-radius: 36rpx;
+  padding: 14rpx 28rpx;
+  font-size: 26rpx;
+  color: #333;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.filter-arrow {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.route-count {
+  background: rgba(0,0,0,0.5);
+  color: #FFF;
+  font-size: 22rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.filter-dropdown {
+  position: absolute;
+  top: 88rpx;
+  right: 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.15);
+  overflow: hidden;
+  z-index: 10;
+  min-width: 180rpx;
+}
+
+.filter-option {
+  padding: 24rpx 32rpx;
+  font-size: 28rpx;
+  color: #333;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.filter-option:last-child {
+  border-bottom: none;
+}
+
+.filter-option.active {
+  color: #FF6B35;
+  font-weight: 600;
+  background: #FFF8F5;
+}
+
+/* ============ 选中路线卡片 ============ */
+.route-card-overlay {
+  position: absolute;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  left: 24rpx;
+  right: 24rpx;
+  z-index: 10;
+}
+
+.route-card-mini {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.15);
+}
+
+.card-cover {
+  width: 180rpx;
+  height: 180rpx;
+  flex-shrink: 0;
+}
+
+.card-cover.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+  font-size: 56rpx;
+}
+
+.card-info {
+  flex: 1;
+  padding: 20rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.card-dist {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.card-rating {
+  font-size: 24rpx;
+  color: #FFC107;
+}
+
+.card-tip {
+  font-size: 22rpx;
+  color: #FF6B35;
+}
+
+/* ============ 空状态 ============ */
+.map-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.map-empty .empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 16rpx;
+}
+
+.map-empty .empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
