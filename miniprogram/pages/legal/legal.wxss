@@ -1,0 +1,69 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+}
+
+.tab-bar {
+  display: flex;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+}
+
+.tab-item {
+  flex: 1;
+  padding: 20rpx 0;
+  text-align: center;
+  color: #666666;
+  font-size: 28rpx;
+  border-radius: 12rpx;
+}
+
+.tab-item.active {
+  color: #FFFFFF;
+  background: #FF6B35;
+  font-weight: 600;
+}
+
+.card {
+  padding: 32rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+}
+
+.title {
+  color: #222222;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.updated {
+  margin: 12rpx 0 36rpx;
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.section-title {
+  margin: 32rpx 0 12rpx;
+  color: #333333;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.paragraph {
+  display: block;
+  color: #555555;
+  font-size: 27rpx;
+  line-height: 1.8;
+}
+
+.notice {
+  margin-top: 40rpx;
+  padding: 24rpx;
+  color: #8A4B22;
+  background: #FFF3E8;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+}

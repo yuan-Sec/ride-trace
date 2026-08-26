@@ -3,6 +3,7 @@ const app = getApp();
 const request = require('../../utils/request.js');
 const util = require('../../utils/util.js');
 const auth = require('../../utils/auth.js');
+const imageUtil = require('../../utils/image.js');
 
 Page({
   data: {
@@ -45,7 +46,7 @@ Page({
       const newList = data.list || [];
       // 格式化每条路线
       newList.forEach(r => {
-        r.cover = (r.cover_images && r.cover_images[0]) || '';
+        r.cover = imageUtil.resolveImageUrl((r.cover_images && r.cover_images[0]) || '');
         r.distanceText = util.formatDistance(r.distance);
         r.ratingVal = r.stats ? r.stats.rating : (r.rating || 0);
         r.timeAgo = util.timeAgo(r.created_at);

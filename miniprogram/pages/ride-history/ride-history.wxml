@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="ride-card" wx:for="{{rides}}" wx:key="id">
+    <view class="ride-head">
+      <text class="ride-date">{{item.dateText}}</text>
+      <text class="ride-distance">{{item.distanceText}} km</text>
+    </view>
+    <view class="ride-stats">
+      <text>用时 {{item.durationText}}</text>
+      <text>均速 {{item.averageSpeedText}} km/h</text>
+      <text>{{item.pointCount}} 个轨迹点</text>
+    </view>
+    <view class="ride-actions">
+      <view class="delete-action" data-id="{{item.id}}" bindtap="deleteRide">删除</view>
+      <view class="publish-action" data-id="{{item.id}}" bindtap="publishRide">发布为路线</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{rides.length === 0}}">
+    <text class="empty-icon">🏍️</text>
+    <text class="empty-title">还没有骑行记录</text>
+    <text class="empty-desc">完成一次骑行后，轨迹会先安全地保存在本机。</text>
+    <button class="start-btn" bindtap="startRide">开始第一次骑行</button>
+  </view>
+</view>

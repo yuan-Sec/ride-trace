@@ -3,6 +3,7 @@ const app = getApp();
 const request = require('../../utils/request.js');
 const util = require('../../utils/util.js');
 const auth = require('../../utils/auth.js');
+const imageUtil = require('../../utils/image.js');
 
 Page({
   data: {
@@ -22,10 +23,13 @@ Page({
     avatar: '',
     bio: '',
     tags: [],
-    bike: ''
+    bike: '',
+    localRideCount: 0
   },
 
   onShow() {
+    const localRides = wx.getStorageSync('localRideHistory') || [];
+    this.setData({ localRideCount: localRides.length });
     // 每次显示刷新登录状态
     const isLogin = app.globalData.isLogin;
     if (isLogin) {
@@ -35,12 +39,7 @@ Page({
         nickname: app.globalData.userInfo ? app.globalData.userInfo.nickName : '骑友',
         avatar: app.globalData.userInfo ? app.globalData.userInfo.avatarUrl : ''
       });
-      // 确保openid
-      if (!app.globalData.openid) {
-        this.doLogin();
-      } else {
-        this.loadProfile();
-      }
+      this.loadProfile();
     } else {
       this.setData({
         isLogin: false,
@@ -50,10 +49,19 @@ Page({
     }
   },
 
-  // 静默登录获取openid
+  // 静默登录获取openid（wx.login 取 code 后调后端换 token）
   async doLogin() {
     try {
-      const data = await request.call('login', {});
+      const code = await new Promise((resolve, reject) => {
+        wx.login({
+          success: (r) => r.code ? resolve(r.code) : reject(new Error('wx.login 未返回 code')),
+          fail: reject
+        });
+      });
+      const data = await request.call('login', { code });
+      if (data.token) {
+        wx.setStorageSync('token', data.token);
+      }
       app.globalData.openid = data.openid;
       this.loadProfile();
     } catch (e) {
@@ -68,7 +76,7 @@ Page({
       const user = data || {};
       this.setData({
         nickname: user.nickname || this.data.nickname,
-        avatar: user.avatar || this.data.avatar,
+        avatar: imageUtil.resolveImageUrl(user.avatar || this.data.avatar),
         bio: user.bio || '',
         tags: user.tags || [],
         bike: user.bike || '',
@@ -80,58 +88,32 @@ Page({
   },
 
   // 登录 - 必须在tap事件中直接调用wx.getUserProfile
-  onLoginTap() {
+  async onLoginTap() {
     if (this.data.isLogin) return;
-
-    // 直接在点击事件中调用getUserProfile
-    wx.getUserProfile({
-      desc: '用于完善骑行档案',
-      success: (profileRes) => {
-        const userInfo = profileRes.userInfo;
-        app.globalData.userInfo = userInfo;
-        app.globalData.isLogin = true;
-        wx.setStorageSync('userInfo', userInfo);
-
-        this.setData({
-          isLogin: true,
-          userInfo: userInfo,
-          nickname: userInfo.nickName,
-          avatar: userInfo.avatarUrl
-        });
-
-        // 调用云函数login获取openid
-        wx.cloud.callFunction({
-          name: 'login',
-          success: (loginRes) => {
-            if (loginRes.result && loginRes.result.code === 0) {
-              app.globalData.openid = loginRes.result.data.openid;
-              this.loadProfile();
-            }
-          },
-          fail: (err) => {
-            console.log('login cloud function fail', err);
-          }
-        });
-
-        // 保存用户资料到云端
-        wx.cloud.callFunction({
-          name: 'updateUserProfile',
-          data: {
-            nickname: userInfo.nickName,
-            avatar: userInfo.avatarUrl
-          }
-        });
-      },
-      fail: () => {
-        util.showToast('登录已取消');
-      }
-    });
+    try {
+      // ensureLogin 会在当前点击调用栈中立即发起 wx.getUserProfile。
+      const userInfo = await auth.ensureLogin();
+      this.setData({
+        isLogin: true,
+        userInfo,
+        nickname: userInfo.nickName || '骑友',
+        avatar: userInfo.avatarUrl || ''
+      });
+      await this.loadProfile();
+    } catch (err) {
+      console.log('login fail', err);
+      util.showToast('登录未完成，请重试');
+    }
   },
 
   // 跳转到我的路线
   onMyRoutes() {
     if (!this.checkLogin()) return;
     util.navigateTo('/pages/my-routes/my-routes');
+  },
+
+  onRideHistory() {
+    util.navigateTo('/pages/ride-history/ride-history');
   },
 
   onMyCheckins() {

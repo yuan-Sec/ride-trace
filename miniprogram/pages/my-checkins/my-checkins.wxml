@@ -35,7 +35,7 @@
   <!-- 空状态 -->
   <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
     <text class="empty-icon">📸</text>
-    <text class="empty-text">还没有打卡记录，去骑行打卡吧！</text>
+    <text class="empty-text">{{publicRouteMode ? '这条路线还没有打卡记录' : '还没有打卡记录，去骑行打卡吧！'}}</text>
   </view>
 
   <!-- 加载更多 -->

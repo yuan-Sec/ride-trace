@@ -98,3 +98,7 @@
   color: #999;
   margin-top: 8rpx;
 }
+
+.danger-text {
+  color: #D32F2F;
+}

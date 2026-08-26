@@ -1,0 +1,142 @@
+.page {
+  height: 100vh;
+  background: #F5F5F5;
+}
+
+.ride-map {
+  width: 100%;
+  height: 48vh;
+}
+
+.ride-panel {
+  position: relative;
+  z-index: 2;
+  min-height: 52vh;
+  box-sizing: border-box;
+  margin-top: -24rpx;
+  padding: 32rpx 32rpx calc(28rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-radius: 28rpx 28rpx 0 0;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+}
+
+.status-dot {
+  width: 16rpx;
+  height: 16rpx;
+  margin-right: 12rpx;
+  background: #9E9E9E;
+  border-radius: 50%;
+}
+
+.status-dot.recording { background: #43A047; }
+.status-dot.paused { background: #FB8C00; }
+.status-dot.completed { background: #2196F3; }
+
+.status-text {
+  color: #555555;
+  font-size: 26rpx;
+}
+
+.accuracy {
+  margin-left: auto;
+  color: #999999;
+  font-size: 22rpx;
+}
+
+.primary-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 28rpx 0 20rpx;
+}
+
+.primary-value {
+  color: #222222;
+  font-size: 86rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.primary-unit {
+  margin-left: 12rpx;
+  color: #777777;
+  font-size: 26rpx;
+}
+
+.stats-row {
+  display: flex;
+  margin-bottom: 24rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  color: #333333;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.stat-label {
+  margin-top: 6rpx;
+  color: #999999;
+  font-size: 21rpx;
+}
+
+.safety-tip {
+  margin-bottom: 24rpx;
+  padding: 16rpx 20rpx;
+  color: #8A4B22;
+  background: #FFF3E8;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.button-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.main-btn,
+.secondary-btn {
+  flex: 1;
+  margin: 0;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+}
+
+.main-btn {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF8550, #FF6B35);
+}
+
+.main-btn.compact { flex: 1.4; }
+
+.secondary-btn {
+  color: #555555;
+  background: #F1F1F1;
+}
+
+.secondary-btn.finish {
+  color: #FF6B35;
+  background: #FFF3ED;
+}
+
+.main-btn::after,
+.secondary-btn::after { border: none; }
+
+.manual-publish {
+  padding-top: 24rpx;
+  color: #777777;
+  text-align: center;
+  font-size: 25rpx;
+}

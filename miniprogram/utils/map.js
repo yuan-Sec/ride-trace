@@ -18,26 +18,70 @@ function getPathDistance(points) {
   if (!points || points.length < 2) return 0;
   let total = 0;
   for (let i = 1; i < points.length; i++) {
-    total += getDistance(points[i - 1].lat, points[i - 1].lng, points[i].lat, points[i].lng);
+    const previous = normalizePoint(points[i - 1]);
+    const current = normalizePoint(points[i]);
+    total += getDistance(previous.lat, previous.lng, current.lat, current.lng);
   }
   return total;
 }
 
-// 路径抽稀（Douglas-Peucker算法简化版）
-function simplifyPath(points, tolerance) {
-  if (!points || points.length <= 2) return points || [];
-  tolerance = tolerance || 0.0001;
+function normalizePoint(point) {
+  return {
+    lat: Number(point.lat !== undefined ? point.lat : point.latitude),
+    lng: Number(point.lng !== undefined ? point.lng : point.longitude)
+  };
+}
 
-  const result = [points[0]];
-  for (let i = 1; i < points.length - 1; i++) {
-    const last = result[result.length - 1];
-    const dist = getDistance(last.lat, last.lng, points[i].lat, points[i].lng);
-    if (dist > tolerance) {
-      result.push(points[i]);
+// 点到线段的近似距离（米）；局部轨迹使用等距投影即可满足抽稀需求。
+function perpendicularDistanceMeters(point, start, end) {
+  const p = normalizePoint(point);
+  const a = normalizePoint(start);
+  const b = normalizePoint(end);
+  const meanLat = (a.lat + b.lat + p.lat) / 3 * Math.PI / 180;
+  const metersPerLng = 111320 * Math.cos(meanLat);
+  const ax = a.lng * metersPerLng;
+  const ay = a.lat * 110540;
+  const bx = b.lng * metersPerLng;
+  const by = b.lat * 110540;
+  const px = p.lng * metersPerLng;
+  const py = p.lat * 110540;
+  const dx = bx - ax;
+  const dy = by - ay;
+  if (dx === 0 && dy === 0) return Math.hypot(px - ax, py - ay);
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+
+// Douglas-Peucker 路径抽稀，toleranceMeters 的单位为米。
+function simplifyPath(points, toleranceMeters) {
+  if (!points || points.length <= 2) return points || [];
+  const tolerance = Number(toleranceMeters) > 0 ? Number(toleranceMeters) : 10;
+
+  const keep = new Array(points.length).fill(false);
+  keep[0] = true;
+  keep[points.length - 1] = true;
+  const segments = [[0, points.length - 1]];
+
+  while (segments.length > 0) {
+    const segment = segments.pop();
+    const startIndex = segment[0];
+    const endIndex = segment[1];
+    let maxDistance = 0;
+    let splitIndex = -1;
+    for (let i = startIndex + 1; i < endIndex; i++) {
+      const distance = perpendicularDistanceMeters(points[i], points[startIndex], points[endIndex]);
+      if (distance > maxDistance) {
+        maxDistance = distance;
+        splitIndex = i;
+      }
+    }
+    if (splitIndex !== -1 && maxDistance > tolerance) {
+      keep[splitIndex] = true;
+      segments.push([startIndex, splitIndex], [splitIndex, endIndex]);
     }
   }
-  result.push(points[points.length - 1]);
-  return result;
+
+  return points.filter((point, index) => keep[index]);
 }
 
 // 获取路径中心点

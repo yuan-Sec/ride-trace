@@ -3,6 +3,7 @@ const app = getApp();
 const request = require('../../utils/request.js');
 const util = require('../../utils/util.js');
 const auth = require('../../utils/auth.js');
+const imageUtil = require('../../utils/image.js');
 
 Page({
   data: {
@@ -10,10 +11,19 @@ Page({
     page: 1,
     pageSize: 10,
     hasMore: true,
-    loading: false
+    loading: false,
+    routeId: '',
+    publicRouteMode: false
   },
 
-  onLoad() {
+  onLoad(options) {
+    const routeId = (options && options.route_id) || '';
+    if (routeId) {
+      this.setData({ routeId, publicRouteMode: true });
+      wx.setNavigationBarTitle({ title: '路线打卡' });
+      this.loadList(true);
+      return;
+    }
     auth.ensureLogin().then(() => {
       this.loadList(true);
     }).catch(() => {
@@ -36,7 +46,9 @@ Page({
 
     const page = reset ? 1 : this.data.page;
     try {
-      const data = await request.call('getMyCheckins', {
+      const requestName = this.data.publicRouteMode ? 'getRouteCheckins' : 'getMyCheckins';
+      const data = await request.call(requestName, {
+        route_id: this.data.routeId || undefined,
         page: page,
         pageSize: this.data.pageSize
       });
@@ -44,11 +56,14 @@ Page({
       const newList = data.list || [];
       // 格式化每条打卡
       newList.forEach(c => {
+        c.comment = c.comment || c.content || '';
         c.timeAgo = util.timeAgo(c.created_at);
         c.rideDateStr = util.formatDate(c.ride_date);
-        c.cover = (c.images && c.images[0]) || '';
+        // 图片统一转为完整 URL（列表展示与预览共用）
+        c.images = imageUtil.resolveImageUrls(c.images || []);
+        c.cover = c.images[0] || '';
         // 最多展示3张
-        c.showImages = (c.images || []).slice(0, 3);
+        c.showImages = c.images.slice(0, 3);
         // 评分星级数组，便于循环渲染
         const ratingVal = c.rating || 0;
         c.stars = [];

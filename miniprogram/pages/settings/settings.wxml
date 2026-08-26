@@ -23,12 +23,12 @@
     </view>
 
     <view class="card">
-      <view class="info-row">
+      <view class="info-row" bindtap="onUserAgreement">
         <text class="info-label">产品定位</text>
         <text class="info-value">摩托车骑行路线分享平台</text>
       </view>
       <view class="divider"></view>
-      <view class="info-row">
+      <view class="info-row" bindtap="onPrivacyPolicy">
         <text class="info-label">Slogan</text>
         <text class="info-value">发现值得骑的路，遇见志同道合的人</text>
       </view>
@@ -59,7 +59,8 @@
       <textarea class="input-box feedback-input" placeholder="请输入你的意见或建议..." maxlength="500"
         value="{{feedbackContent}}" bindinput="onFeedbackInput" auto-height></textarea>
       <view class="char-count">{{feedbackContent.length}}/500</view>
-      <button class="btn-primary btn-block" style="margin-top: 24rpx;" bindtap="onSubmitFeedback">提交反馈</button>
+      <button class="btn-primary btn-block" style="margin-top: 24rpx;" bindtap="onSubmitFeedback"
+        loading="{{submittingFeedback}}" disabled="{{submittingFeedback}}">提交反馈</button>
     </view>
 
     <view class="card">
@@ -90,6 +91,11 @@
       <text class="section-title">账户</text>
       <view class="info-row" bindtap="onLogout">
         <text class="info-label" style="color: #F44336;">退出登录</text>
+      </view>
+      <view class="divider"></view>
+      <view class="info-row" bindtap="onDeleteAccount">
+        <text class="info-label danger-text">注销并删除账号</text>
+        <text class="info-arrow">›</text>
       </view>
     </view>
   </view>

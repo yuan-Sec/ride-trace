@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20364f"/><stop offset="0.55" stop-color="#ef8b55"/><stop offset="1" stop-color="#ffd0a0"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#50545b"/><stop offset="1" stop-color="#16191e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <circle cx="930" cy="150" r="64" fill="#ffe2a1" opacity=".92"/>
+  <path d="M0 390L180 220l145 125 175-210 180 205 130-120 220 185 170-105v300H0Z" fill="#273f45"/>
+  <path d="M0 438L230 330l165 110 210-145 175 135 190-105 230 130v145H0Z" fill="#142b2d"/>
+  <path d="M470 600c70-155 152-236 230-257 103-28 155 9 241 51-97 16-178 60-229 111-36 36-55 67-72 95Z" fill="url(#road)"/>
+  <path d="M603 600c35-112 87-174 153-208" fill="none" stroke="#f7d15c" stroke-width="10" stroke-dasharray="26 25"/>
+  <text x="60" y="90" fill="#fff" font-family="sans-serif" font-size="38" font-weight="700">RIDE TRACE · 探索下一段风景</text>
+</svg>

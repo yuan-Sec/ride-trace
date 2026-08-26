@@ -45,6 +45,13 @@
   <view class="menu-section">
     <view class="menu-title">我的内容</view>
     <view class="menu-card">
+      <view class="menu-item" bindtap="onRideHistory">
+        <text class="menu-icon">🏍️</text>
+        <text class="menu-text">本机骑行记录</text>
+        <text class="menu-count">{{localRideCount}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
       <view class="menu-item" bindtap="onMyRoutes">
         <text class="menu-icon">📍</text>
         <text class="menu-text">我发布的路线</text>

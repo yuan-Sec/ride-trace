@@ -3,6 +3,7 @@ const app = getApp();
 const request = require('../../utils/request.js');
 const util = require('../../utils/util.js');
 const auth = require('../../utils/auth.js');
+const imageUtil = require('../../utils/image.js');
 
 Page({
   data: {
@@ -48,7 +49,7 @@ Page({
         return {
           _id: r._id,
           title: r.title,
-          cover: (r.cover_images && r.cover_images[0]) || '',
+          cover: imageUtil.resolveImageUrl((r.cover_images && r.cover_images[0]) || ''),
           distanceText: util.formatDistance(r.distance),
           ratingVal: r.stats ? r.stats.rating : (r.rating || 0),
           timeAgo: util.timeAgo(r.created_at),

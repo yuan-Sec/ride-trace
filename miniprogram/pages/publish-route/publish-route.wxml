@@ -39,7 +39,10 @@
     <view class="section-title">路线规划</view>
 
     <view class="form-group">
-      <text class="form-label">起点 <text class="required">*</text></text>
+      <view class="flex-between">
+        <text class="form-label">起点 <text class="required">*</text></text>
+        <view class="location-link" bindtap="chooseStartLocation">地图选点</view>
+      </view>
       <input class="input-box" placeholder="起点名称" placeholder-class="placeholder"
         value="{{form.start_point.name}}" bindinput="onStartNameInput" />
       <view class="coord-row">
@@ -51,7 +54,10 @@
     </view>
 
     <view class="form-group">
-      <text class="form-label">终点 <text class="required">*</text></text>
+      <view class="flex-between">
+        <text class="form-label">终点 <text class="required">*</text></text>
+        <view class="location-link" bindtap="chooseEndLocation">地图选点</view>
+      </view>
       <input class="input-box" placeholder="终点名称" placeholder-class="placeholder"
         value="{{form.end_point.name}}" bindinput="onEndNameInput" />
       <view class="coord-row">

@@ -3,6 +3,7 @@ const app = getApp();
 const request = require('../../utils/request.js');
 const util = require('../../utils/util.js');
 const mapUtil = require('../../utils/map.js');
+const imageUtil = require('../../utils/image.js');
 
 Page({
   data: {
@@ -110,7 +111,7 @@ Page({
       const formatted = {
         _id: route._id,
         title: route.title,
-        cover: (route.cover_images && route.cover_images[0]) || '',
+        cover: imageUtil.resolveImageUrl((route.cover_images && route.cover_images[0]) || ''),
         distance: util.formatDistance(route.distance),
         difficulty: route.difficulty,
         rating: route.stats ? route.stats.rating : (route.rating || 0),

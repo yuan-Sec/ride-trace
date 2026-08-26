@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ridetrace
+      POSTGRES_USER: ridetrace
+      POSTGRES_PASSWORD: ridetrace
+    volumes:
+      - ridetrace-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ridetrace -d ridetrace"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  api:
+    build: ./server
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgres://ridetrace:ridetrace@db:5432/ridetrace
+      JWT_SECRET: local-docker-secret-change-before-production
+      WECHAT_MOCK_LOGIN: "true"
+      PUBLIC_BASE_URL: http://127.0.0.1:3000
+    command: ["sh", "-c", "node src/migrate.js && node src/index.js"]
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ridetrace-uploads:/app/data/uploads
+    ports:
+      - "3000:3000"
+
+volumes:
+  ridetrace-db:
+  ridetrace-uploads:

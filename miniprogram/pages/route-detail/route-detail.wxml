@@ -24,6 +24,7 @@
       <image class="avatar-sm" src="{{route.creatorAvatar}}" mode="aspectFill"></image>
       <text class="creator-name">{{route.creatorName}}</text>
       <text class="create-time">{{route.createdAtText}}</text>
+      <text class="safety-action" bindtap="onSafetyAction">举报/屏蔽</text>
     </view>
   </view>
 

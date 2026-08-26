@@ -1,21 +1,16 @@
-// app.js - 骑迹小程序入口
+// app.js - 骑迹小程序入口（自建后端版）
+const request = require('./utils/request.js');
+
 App({
   onLaunch() {
-    if (!wx.cloud) {
-      console.error('请使用 2.2.3 或以上的基础库以使用云能力');
-    } else {
-      wx.cloud.init({
-        env: require('./config/config.js').CLOUD_ENV || 'your-env-id',
-        traceUser: true,
-      });
-    }
     this.globalData.systemInfo = wx.getSystemInfoSync();
     this.checkLogin();
   },
 
   checkLogin() {
     const userInfo = wx.getStorageSync('userInfo');
-    if (userInfo) {
+    const token = wx.getStorageSync('token');
+    if (userInfo && token) {
       this.globalData.userInfo = userInfo;
       this.globalData.isLogin = true;
     }
@@ -23,16 +18,23 @@ App({
 
   login() {
     return new Promise((resolve, reject) => {
-      wx.cloud.callFunction({
-        name: 'login',
-        success: res => {
-          this.globalData.openid = res.result.data.openid;
-          resolve(res);
+      wx.login({
+        success: (loginRes) => {
+          if (!loginRes.code) {
+            reject(new Error('wx.login 未返回 code'));
+            return;
+          }
+          request.call('login', { code: loginRes.code })
+            .then((data) => {
+              this.globalData.openid = data.openid;
+              if (data.token) {
+                wx.setStorageSync('token', data.token);
+              }
+              resolve(data);
+            })
+            .catch(reject);
         },
-        fail: err => {
-          console.error('[login] 登录失败:', err);
-          reject(err);
-        }
+        fail: reject
       });
     });
   },
@@ -43,11 +45,13 @@ App({
         desc: '用于完善骑行档案',
         success: (res) => {
           const userInfo = res.userInfo;
-          this.globalData.userInfo = userInfo;
-          this.globalData.isLogin = true;
-          wx.setStorageSync('userInfo', userInfo);
-          this.saveUserInfo(userInfo);
-          resolve(userInfo);
+          // 后端认证成功后才建立登录态，避免“界面已登录但没有有效 token”。
+          this.login().then(() => this.saveUserInfo(userInfo)).then(() => {
+            this.globalData.userInfo = userInfo;
+            this.globalData.isLogin = true;
+            wx.setStorageSync('userInfo', userInfo);
+            resolve(userInfo);
+          }).catch(reject);
         },
         fail: (err) => reject(err)
       });
@@ -55,12 +59,9 @@ App({
   },
 
   saveUserInfo(userInfo) {
-    wx.cloud.callFunction({
-      name: 'updateUserProfile',
-      data: {
-        nickname: userInfo.nickName,
-        avatar: userInfo.avatarUrl
-      }
+    return request.call('updateUserProfile', {
+      nickname: userInfo.nickName,
+      avatar: userInfo.avatarUrl
     });
   },
 

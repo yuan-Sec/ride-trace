@@ -1,0 +1,70 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+}
+
+.ride-card {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.ride-head,
+.ride-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ride-date {
+  color: #444444;
+  font-size: 27rpx;
+}
+
+.ride-distance {
+  color: #FF6B35;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.ride-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx 24rpx;
+  margin: 20rpx 0;
+  color: #777777;
+  font-size: 23rpx;
+}
+
+.ride-actions {
+  padding-top: 18rpx;
+  border-top: 1rpx solid #EEEEEE;
+  font-size: 26rpx;
+}
+
+.delete-action { color: #999999; }
+.publish-action { color: #FF6B35; font-weight: 600; }
+
+.empty {
+  display: flex;
+  min-height: 70vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.empty-icon { font-size: 90rpx; }
+.empty-title { margin-top: 24rpx; color: #333333; font-size: 32rpx; font-weight: 600; }
+.empty-desc { width: 520rpx; margin: 14rpx 0 32rpx; color: #888888; font-size: 25rpx; line-height: 1.6; }
+
+.start-btn {
+  width: 420rpx;
+  color: #FFFFFF;
+  background: #FF6B35;
+  border-radius: 44rpx;
+}
+
+.start-btn::after { border: none; }

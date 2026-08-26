@@ -1,0 +1,51 @@
+<view class="page">
+  <map class="ride-map" latitude="{{latitude}}" longitude="{{longitude}}" scale="16"
+    polyline="{{polyline}}" show-location enable-zoom enable-scroll></map>
+
+  <view class="ride-panel">
+    <view class="status-row">
+      <view class="status-dot {{status}}"></view>
+      <text class="status-text">{{gpsMessage}}</text>
+      <text class="accuracy" wx:if="{{accuracy > 0}}">精度 ±{{accuracy}}m</text>
+    </view>
+
+    <view class="primary-stat">
+      <text class="primary-value">{{distanceText}}</text>
+      <text class="primary-unit">公里</text>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{durationText}}</text>
+        <text class="stat-label">骑行时间</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{currentSpeedText}}</text>
+        <text class="stat-label">当前 km/h</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{averageSpeedText}}</text>
+        <text class="stat-label">平均 km/h</text>
+      </view>
+    </view>
+
+    <view class="safety-tip">请在停车后操作手机，骑行中注意道路和现场交通标识。</view>
+
+    <button class="main-btn" wx:if="{{status === 'idle'}}" bindtap="startRide">开始骑行</button>
+    <view class="button-row" wx:elif="{{status === 'recording'}}">
+      <button class="secondary-btn" bindtap="pauseRide">暂停</button>
+      <button class="main-btn compact" bindtap="finishRide">完成</button>
+    </view>
+    <view class="button-row" wx:elif="{{status === 'paused'}}">
+      <button class="secondary-btn" bindtap="discardRide">放弃</button>
+      <button class="main-btn compact" bindtap="resumeRide">继续</button>
+      <button class="secondary-btn finish" bindtap="finishRide">完成</button>
+    </view>
+    <view class="button-row" wx:else>
+      <button class="secondary-btn" bindtap="discardRide">新记录</button>
+      <button class="main-btn compact" bindtap="publishRide">发布为路线</button>
+    </view>
+
+    <view class="manual-publish" wx:if="{{status === 'idle'}}" bindtap="openPublishRoute">没有轨迹？手动发布路线</view>
+  </view>
+</view>

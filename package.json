@@ -1,0 +1,11 @@
+{
+  "name": "ride-trace-mini-program",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check.js",
+    "test": "node scripts/check.js && node tests/map.test.js && node tests/request.test.js && node tests/ride-record.test.js",
+    "server:test": "npm --prefix server test",
+    "server:dev": "npm --prefix server run dev"
+  }
+}

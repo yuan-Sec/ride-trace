@@ -1,5 +1,20 @@
-// utils/image.js - 图片处理工具
+// utils/image.js - 图片处理工具（自建后端版）
 const config = require('../config/config.js');
+
+// 将后端返回的图片地址转为可访问的完整 URL（兼容相对路径 /uploads/xxx 与完整地址）
+function resolveImageUrl(u) {
+  if (!u) return '';
+  if (typeof u !== 'string') return '';
+  if (u.startsWith('http://') || u.startsWith('https://')) return u;
+  if (u.startsWith('/')) return config.getApiBase() + u;
+  return u;
+}
+
+// 批量转换
+function resolveImageUrls(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.map(resolveImageUrl).filter(Boolean);
+}
 
 // 选择图片
 function chooseImage(count) {
@@ -9,7 +24,14 @@ function chooseImage(count) {
       mediaType: ['image'],
       sourceType: ['album', 'camera'],
       sizeType: ['compressed'],
-      success: (res) => resolve(res.tempFiles),
+      success: (res) => {
+        const oversized = (res.tempFiles || []).find(file => Number(file.size) > config.IMAGE.MAX_SIZE);
+        if (oversized) {
+          reject(new Error('单张图片不能超过10MB'));
+          return;
+        }
+        resolve(res.tempFiles || []);
+      },
       fail: (err) => reject(err)
     });
   });
@@ -28,14 +50,30 @@ function compressImage(src) {
   });
 }
 
-// 上传图片到云存储
+// 上传图片到自建后端
 function uploadImage(filePath, folder) {
   return new Promise((resolve, reject) => {
-    const cloudPath = (folder || 'images') + '/' + Date.now() + '_' + Math.floor(Math.random() * 10000) + '.png';
-    wx.cloud.uploadFile({
-      cloudPath: cloudPath,
+    const token = wx.getStorageSync('token') || '';
+    wx.uploadFile({
+      url: config.getApiBase() + '/api/upload',
       filePath: filePath,
-      success: (res) => resolve(res.fileID),
+      name: 'file',
+      formData: { folder: folder || 'misc' },
+      header: {
+        'Authorization': 'Bearer ' + token
+      },
+      success: (res) => {
+        try {
+          const data = JSON.parse(res.data);
+          if (res.statusCode >= 200 && res.statusCode < 300 && data.code === 0 && data.data && data.data.url) {
+            resolve(data.data.url);
+          } else {
+            reject(new Error((data && data.message) || '上传失败'));
+          }
+        } catch (e) {
+          reject(new Error('上传响应解析失败'));
+        }
+      },
       fail: (err) => reject(err)
     });
   });
@@ -43,18 +81,14 @@ function uploadImage(filePath, folder) {
 
 // 批量上传图片
 async function uploadImages(filePaths, folder) {
-  const fileIDs = [];
+  const urls = [];
   for (const fp of filePaths) {
-    try {
-      // 先压缩再上传
-      const compressed = await compressImage(fp);
-      const fileID = await uploadImage(compressed, folder);
-      fileIDs.push(fileID);
-    } catch (err) {
-      console.error('上传失败:', fp, err);
-    }
+    // 任一图片失败就中止，避免发布出图片缺失的不完整内容。
+    const compressed = await compressImage(fp);
+    const url = await uploadImage(compressed, folder);
+    urls.push(url);
   }
-  return fileIDs;
+  return urls;
 }
 
 // 预览图片
@@ -82,5 +116,7 @@ module.exports = {
   uploadImage,
   uploadImages,
   previewImage,
-  chooseAndCompress
+  chooseAndCompress,
+  resolveImageUrl,
+  resolveImageUrls
 };

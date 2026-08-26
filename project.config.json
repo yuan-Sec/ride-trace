@@ -43,9 +43,8 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.17.0",
-  "appid": "wx1b4d8a39f98adcb0",
+  "appid": "wxf3055211d4bcab85",
   "projectname": "ride-trace",
-  "cloudfunctionRoot": "cloudfunctions/",
   "simulatorType": "wechat",
   "simulatorPluginLibVersion": {},
   "condition": {},
@@ -53,5 +52,6 @@
     "tabIndent": "insertSpaces",
     "tabSize": 2
   },
-  "srcMiniprogramRoot": "miniprogram/"
+  "srcMiniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/"
 }

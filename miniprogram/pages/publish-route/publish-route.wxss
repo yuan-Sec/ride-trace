@@ -135,6 +135,12 @@
   padding: 0 20rpx;
 }
 
+.location-link {
+  color: #FF6B35;
+  font-size: 26rpx;
+  padding: 4rpx 0 12rpx 24rpx;
+}
+
 /* ============ 途经点 / 风景点 列表 ============ */
 .add-link {
   font-size: 26rpx;

@@ -65,6 +65,13 @@
   align-items: center;
 }
 
+.safety-action {
+  margin-left: auto;
+  padding: 12rpx 0 12rpx 24rpx;
+  color: #999999;
+  font-size: 23rpx;
+}
+
 .creator-name {
   font-size: 26rpx;
   color: #666666;

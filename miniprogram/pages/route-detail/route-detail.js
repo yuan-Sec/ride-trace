@@ -73,7 +73,7 @@ Page({
     const scenicSpots = rawScenic.map((s, i) => ({
       id: 'spot_' + i,
       name: s.name || '风景点',
-      image: s.image || s.cover || '',
+      image: image.resolveImageUrl(s.image || s.cover || ''),
       lat: s.lat || (s.point && s.point.lat) || (s.location && s.location.lat) || 0,
       lng: s.lng || (s.point && s.point.lng) || (s.location && s.location.lng) || 0
     }));
@@ -82,13 +82,13 @@ Page({
     const rawCheckins = data.recent_checkins || data.checkins || [];
     const checkins = rawCheckins.slice(0, 3).map(c => ({
       _id: c._id || '',
-      avatar: (c.user && c.user.avatar) || c.avatar || '/images/placeholders/avatar.png',
+      avatar: image.resolveImageUrl((c.user && c.user.avatar) || c.avatar || ''),
       nickname: (c.user && c.user.nickname) || c.nickname || '骑友',
       rating: c.rating || 5,
       stars: this.buildStars(c.rating || 5),
       timeText: util.timeAgo(c.created_at),
       content: c.content || '',
-      photos: c.photos || [],
+      photos: image.resolveImageUrls(c.images || c.photos || []),
       likeCount: c.like_count || 0
     }));
 
@@ -97,7 +97,7 @@ Page({
       rating: rating,
       ratingText: (rating % 1 === 0) ? rating.toFixed(0) : rating.toFixed(1),
       ratingCount: ratingCount,
-      creatorAvatar: (data.creator && data.creator.avatar) || '/images/placeholders/avatar.png',
+      creatorAvatar: image.resolveImageUrl((data.creator && data.creator.avatar) || ''),
       creatorName: (data.creator && data.creator.nickname) || '未知用户',
       createdAtText: util.formatDate(data.created_at),
       startName: startName,
@@ -105,14 +105,17 @@ Page({
       distanceText: util.formatDistance(data.distance),
       difficulty: data.difficulty || '进阶',
       diffClass: util.difficultyClass(data.difficulty),
-      bestSeason: data.best_season || data.season || '四季皆宜',
+      bestSeason: Array.isArray(data.best_seasons) && data.best_seasons.length
+        ? data.best_seasons.join('、')
+        : (data.best_season || data.season || '四季皆宜'),
       description: data.description || '暂无描述',
       scenicSpots: scenicSpots,
       hasScenic: scenicSpots.length > 0,
       scenicImages: scenicSpots.map(s => s.image).filter(u => !!u),
       checkins: checkins,
       checkinCount: checkins.length,
-      checkinTotal: checkinTotal
+      checkinTotal: checkinTotal,
+      creatorId: (data.creator && (data.creator._id || data.creator.id)) || data.creator_id || ''
     };
 
     // 地图轨迹
@@ -284,6 +287,64 @@ Page({
       name: ep.name || (this.data.route ? this.data.route.title : '路线终点'),
       address: this.data.route ? this.data.route.endName : '',
       scale: 16
+    });
+  },
+
+  onSafetyAction() {
+    const actions = ['举报路线'];
+    if (this.data.route && this.data.route.creatorId) actions.push('屏蔽该作者');
+    wx.showActionSheet({
+      itemList: actions,
+      success: (res) => {
+        if (res.tapIndex === 0) this.chooseReportReason();
+        if (res.tapIndex === 1) this.blockCreator();
+      }
+    });
+  },
+
+  async chooseReportReason() {
+    try {
+      await auth.ensureLogin();
+    } catch (e) {
+      util.showToast('请先登录');
+      return;
+    }
+    const reasons = ['危险或违法路线', '虚假或过期信息', '侵权内容', '垃圾广告', '其他'];
+    wx.showActionSheet({
+      itemList: reasons,
+      success: async (res) => {
+        try {
+          await request.call('reportContent', {
+            target_type: 'route',
+            target_id: this.data.routeId,
+            reason: reasons[res.tapIndex]
+          });
+          util.showToast('举报已提交', 'success');
+        } catch (err) {
+          console.error('report route fail', err);
+        }
+      }
+    });
+  },
+
+  blockCreator() {
+    const creatorId = this.data.route && this.data.route.creatorId;
+    if (!creatorId) return;
+    wx.showModal({
+      title: '屏蔽作者',
+      content: '屏蔽后将尽量不再向你展示该作者发布的内容。',
+      confirmText: '确认屏蔽',
+      success: async (res) => {
+        if (!res.confirm) return;
+        try {
+          await auth.ensureLogin();
+          await request.call('blockUser', { target_user_id: creatorId });
+          util.showToast('已屏蔽', 'success');
+          setTimeout(() => util.navigateBack(1), 800);
+        } catch (err) {
+          console.error('block user fail', err);
+        }
+      }
     });
   },
 

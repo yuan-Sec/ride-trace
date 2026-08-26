@@ -1,10 +1,31 @@
 // config.js - 全局配置文件
+// 开发者工具使用本机 API；真机调试需替换为电脑局域网 IP。
+const API_BASES = {
+  develop: 'http://127.0.0.1:3100',
+  trial: 'https://api.ridetrace.app',
+  release: 'https://api.ridetrace.app'
+};
+
+function getEnvVersion() {
+  try {
+    const account = wx.getAccountInfoSync();
+    return (account && account.miniProgram && account.miniProgram.envVersion) || 'develop';
+  } catch (e) {
+    return 'develop';
+  }
+}
+
+function getApiBase() {
+  const envVersion = getEnvVersion();
+  return API_BASES[envVersion] || API_BASES.develop;
+}
+
 module.exports = {
+  API_BASES,
+  getApiBase,
+
   // 腾讯地图key（请在腾讯位置服务申请）
   MAP_KEY: 'TSOBZ-6N2C3-5AJ3G-RZJMQ-X2Q4E-N3BYT',
-
-  // 云开发环境ID
-  CLOUD_ENV: 'cloud1-d2gk8tkk1d64e0601',
 
   // 图片上传配置
   IMAGE: {

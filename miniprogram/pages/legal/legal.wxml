@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'terms' ? 'active' : ''}}" data-tab="terms" bindtap="onTabChange">用户协议</view>
+    <view class="tab-item {{activeTab === 'privacy' ? 'active' : ''}}" data-tab="privacy" bindtap="onTabChange">隐私政策</view>
+  </view>
+
+  <view class="card" wx:if="{{activeTab === 'terms'}}">
+    <view class="title">骑迹用户协议</view>
+    <view class="updated">更新日期：{{updatedAt}}</view>
+    <view class="section-title">1. 服务说明</view>
+    <text class="paragraph">骑迹提供摩托车骑行路线浏览、收藏、发布和打卡服务。路线与路况信息可能由用户提供，具有时效性，不能替代交通管理部门公告和专业导航。</text>
+    <view class="section-title">2. 安全责任</view>
+    <text class="paragraph">使用路线前请确认道路开放情况、天气、车辆状态和个人能力，遵守交通法规。骑行时请勿操作手机；发现封路、施工或危险路段时，应以现场标识为准。</text>
+    <view class="section-title">3. 用户内容</view>
+    <text class="paragraph">用户应确保上传的文字、图片和路线信息真实、合法且不侵犯他人权益。平台可对违法、危险、虚假或侵权内容进行限制展示、删除或封禁处理。</text>
+    <view class="section-title">4. 账号管理</view>
+    <text class="paragraph">用户可以在“设置—注销并删除账号”发起注销。依法需要保留的信息将在法定期限内保存，其余个人数据将删除或匿名化。</text>
+    <view class="section-title">5. 联系方式</view>
+    <text class="paragraph">联系邮箱：support@ridetrace.app。运营主体、注册地址和生效日期应在正式上线前补充并完成法律审核。</text>
+  </view>
+
+  <view class="card" wx:else>
+    <view class="title">骑迹隐私政策</view>
+    <view class="updated">更新日期：{{updatedAt}}</view>
+    <view class="section-title">1. 收集的信息</view>
+    <text class="paragraph">在获得授权后，我们可能处理微信账号标识、头像昵称、精确位置信息、路线轨迹、照片、打卡内容以及必要的设备和网络诊断信息。</text>
+    <view class="section-title">2. 使用目的</view>
+    <text class="paragraph">位置用于展示附近路线、地图选点以及用户主动开启的轨迹记录；照片和文字用于路线发布与打卡；账号信息用于登录、同步收藏和管理内容。</text>
+    <view class="section-title">3. 权限原则</view>
+    <text class="paragraph">我们仅在具体功能需要时申请权限。拒绝位置权限后仍可浏览非附近路线，并可手动填写地点。未经授权不会在后台持续获取位置。</text>
+    <view class="section-title">4. 共享与保存</view>
+    <text class="paragraph">除提供地图、存储和安全服务所必需或法律另有要求外，我们不会出售个人信息。服务提供方应受到数据保护条款约束。</text>
+    <view class="section-title">5. 用户权利</view>
+    <text class="paragraph">用户可以更正资料、删除自己发布的内容、撤回系统权限或注销账号。如需查询和删除个人数据，可通过 support@ridetrace.app 联系我们。</text>
+    <view class="section-title">6. 位置隐私</view>
+    <text class="paragraph">公开轨迹前应隐藏住宅、单位等敏感地点附近的起终点。正式版本将提供隐私区域设置，并在分享时默认裁剪敏感轨迹。</text>
+    <view class="notice">本页面是产品内基础版本，正式发布前必须填写真实运营主体、服务器位置、第三方 SDK 清单、保存期限和未成年人条款，并由专业人员审核。</view>
+  </view>
+</view>

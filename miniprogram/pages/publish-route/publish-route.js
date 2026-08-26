@@ -41,7 +41,46 @@ Page({
     scenicForm: { name: '', description: '' }
   },
 
-  onLoad() {},
+  onLoad() {
+    const draft = wx.getStorageSync('publishRouteDraft');
+    if (!draft || !Array.isArray(draft.path) || draft.path.length < 2) return;
+    const path = draft.path;
+    const start = path[0];
+    const end = path[path.length - 1];
+    this.setData({
+      'form.path': path,
+      'form.distance': draft.distance || '',
+      'form.start_point': draft.start_point || { name: '记录起点', lat: start.lat, lng: start.lng },
+      'form.end_point': draft.end_point || { name: '记录终点', lat: end.lat, lng: end.lng },
+      markers: this.buildPathMarkers(path),
+      polyline: this.buildPolyline(path),
+      mapCenter: map.getCenter(path)
+    });
+    wx.removeStorageSync('publishRouteDraft');
+    util.showToast('已导入骑行轨迹', 'success');
+  },
+
+  buildPathMarkers(path) {
+    if (!path.length) return [];
+    const points = [path[0]];
+    if (path.length > 1) points.push(path[path.length - 1]);
+    return points.map((p, i) => ({
+      id: i,
+      latitude: p.lat,
+      longitude: p.lng,
+      width: 28,
+      height: 28
+    }));
+  },
+
+  buildPolyline(path) {
+    return path.length >= 2 ? [{
+      points: path.map(p => ({ latitude: p.lat, longitude: p.lng })),
+      color: '#FF6B35',
+      width: 6,
+      arrowLine: true
+    }] : [];
+  },
 
   // ==================== 基本信息 ====================
 
@@ -98,6 +137,10 @@ Page({
     this.setData({ 'form.start_point.lng': e.detail.value });
   },
 
+  chooseStartLocation() {
+    this.chooseRouteLocation('start_point');
+  },
+
   onEndNameInput(e) {
     this.setData({ 'form.end_point.name': e.detail.value });
   },
@@ -108,6 +151,33 @@ Page({
 
   onEndLngInput(e) {
     this.setData({ 'form.end_point.lng': e.detail.value });
+  },
+
+  chooseEndLocation() {
+    this.chooseRouteLocation('end_point');
+  },
+
+  chooseRouteLocation(field) {
+    wx.chooseLocation({
+      latitude: this.data.mapCenter.latitude,
+      longitude: this.data.mapCenter.longitude,
+      success: (res) => {
+        const point = {
+          name: res.name || res.address || (field === 'start_point' ? '起点' : '终点'),
+          lat: res.latitude,
+          lng: res.longitude
+        };
+        this.setData({
+          [`form.${field}`]: point,
+          mapCenter: { latitude: res.latitude, longitude: res.longitude }
+        });
+      },
+      fail: (err) => {
+        if (!err || !err.errMsg || err.errMsg.indexOf('cancel') === -1) {
+          util.showToast('地图选点失败，请检查定位权限');
+        }
+      }
+    });
   },
 
   openWaypointPopup() {
