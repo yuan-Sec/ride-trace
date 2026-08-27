@@ -2,6 +2,8 @@
 node_modules/
 .env
 server/data/
+.deploy/
+deploy/.env
 
 # 微信开发者工具缓存
 .cache/

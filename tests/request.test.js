@@ -15,13 +15,13 @@ const nearbyUrl = request.buildUrl('getRoutes', {
   radius_km: 100,
   keyword: '秦岭'
 });
-assert.ok(nearbyUrl.startsWith('https://api.ridetrace.app/api/routes?'));
+assert.ok(nearbyUrl.startsWith('https://ride.teamspeakk.xyz/api/routes?'));
 assert.ok(nearbyUrl.includes('latitude=34.3416'));
 assert.ok(nearbyUrl.includes('keyword=%E7%A7%A6%E5%B2%AD'));
 
 const detailUrl = request.buildUrl('getRouteDetail', { route_id: 'route 1' });
-assert.strictEqual(detailUrl, 'https://api.ridetrace.app/api/routes/route%201');
+assert.strictEqual(detailUrl, 'https://ride.teamspeakk.xyz/api/routes/route%201');
 
-assert.strictEqual(request.buildUrl('deleteAccount', {}), 'https://api.ridetrace.app/api/account');
+assert.strictEqual(request.buildUrl('deleteAccount', {}), 'https://ride.teamspeakk.xyz/api/account');
 
 console.log('Request contract tests passed.');

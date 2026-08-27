@@ -1,0 +1,7 @@
+{$APP_DOMAIN} {
+  encode zstd gzip
+
+  @health path /health
+  reverse_proxy @health api:3000
+  reverse_proxy api:3000
+}

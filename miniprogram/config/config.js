@@ -2,8 +2,8 @@
 // 开发者工具使用本机 API；真机调试需替换为电脑局域网 IP。
 const API_BASES = {
   develop: 'http://127.0.0.1:3100',
-  trial: 'https://api.ridetrace.app',
-  release: 'https://api.ridetrace.app'
+  trial: 'https://ride.teamspeakk.xyz',
+  release: 'https://ride.teamspeakk.xyz'
 };
 
 function getEnvVersion() {
