@@ -39,19 +39,8 @@ services:
     volumes:
       - uploads_data:/app/data/uploads
     networks: [internal]
-
-  caddy:
-    image: caddy:2.8-alpine
-    restart: unless-stopped
-    depends_on: [api]
     ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    networks: [internal]
+      - "127.0.0.1:3101:3000"
 
 networks:
   internal:
@@ -60,5 +49,3 @@ networks:
 volumes:
   postgres_data:
   uploads_data:
-  caddy_data:
-  caddy_config:

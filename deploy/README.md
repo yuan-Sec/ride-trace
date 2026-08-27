@@ -1,12 +1,12 @@
 # RideTrace production deployment
 
-This deployment runs the API, PostgreSQL/PostGIS, and Caddy on one host. Only ports 80 and 443 are public. PostgreSQL is restricted to the Docker network and has no host port mapping.
+This deployment runs the API and PostgreSQL/PostGIS on one host. PostgreSQL is restricted to the Docker network; the API binds only to `127.0.0.1:3101`. An existing host Nginx publishes it over HTTPS.
 
 ## Prerequisites
 
 1. Create an `A` record for `ride.teamspeakk.xyz` pointing at the ECS public IP.
 2. In the ECS security group and host firewall, allow TCP 80 and 443. Restrict SSH 22 to the operator's IP where possible.
-3. Install Docker Engine and the Docker Compose plugin.
+3. Install Docker Engine, the Docker Compose plugin, Nginx, and Certbot.
 4. Clone this repository onto the server and copy `.env.production.example` to `.env` in this folder.
 5. Set unique, random `POSTGRES_PASSWORD` and `JWT_SECRET`, and set the production WeChat credentials.
 
@@ -20,7 +20,15 @@ docker compose --env-file deploy/.env -f deploy/docker-compose.production.yml ps
 curl -fsS https://ride.teamspeakk.xyz/health
 ```
 
-Caddy obtains and renews the HTTPS certificate automatically once DNS points to the server and ports 80/443 are reachable.
+For a host that already uses Nginx, first install `nginx/ride-trace.http.conf`, reload Nginx, request the certificate, then replace it with `nginx/ride-trace.https.conf` and reload. This keeps the API private while Nginx terminates HTTPS:
+
+```bash
+sudo cp deploy/nginx/ride-trace.http.conf /etc/nginx/conf.d/ride-trace.conf
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot certonly --webroot -w /usr/share/nginx/html -d ride.teamspeakk.xyz
+sudo cp deploy/nginx/ride-trace.https.conf /etc/nginx/conf.d/ride-trace.conf
+sudo nginx -t && sudo systemctl reload nginx
+```
 
 ## Backup
 

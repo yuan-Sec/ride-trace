@@ -34,7 +34,7 @@ npm run dev
 
 ## 阿里云生产部署
 
-生产用单机部署文件在 [deploy/](deploy/README.md)。它通过 HTTPS 反向代理发布 API，数据库仅在 Docker 内网可达；切勿直接复用本地演示服务或把数据库端口暴露到公网。
+生产用单机部署文件在 [deploy/](deploy/README.md)。它复用主机 Nginx 通过 HTTPS 发布 API，数据库仅在 Docker 内网可达；切勿直接复用本地演示服务或把数据库端口暴露到公网。
 
 ## 本地检查
 
